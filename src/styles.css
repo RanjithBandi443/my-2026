@@ -1,0 +1,49 @@
+:root{--mist:#dfe9e6;--cell:#bccdc8;--ink:#0d3330;--soft:#3f605c;--leaf:#1c8a56;--leaf-light:#5fb487;--leaf-deep:#075a38;--marigold:#f5a800}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mist);color:var(--ink);font:1.0625rem/1.55 'Instrument Sans Variable',sans-serif}
+main{max-width:1120px;margin:0 auto;padding:clamp(1.5rem,5vw,4rem) clamp(1rem,4vw,2.5rem)}
+h1,h2,h3,.month-name{font-family:'Bricolage Grotesque Variable',sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(2.1rem,5.6vw,4.2rem);font-weight:750;letter-spacing:-.03em;max-width:17em;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;letter-spacing:-.02em}
+h3{font-size:1.25rem;font-weight:650}
+p{margin:.5rem 0 0;max-width:62ch}
+header p{margin-top:1.25rem;font-size:1.15rem;color:var(--soft)}
+ul{list-style:none;margin:0;padding:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.year{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin:clamp(2rem,5vw,3.5rem) -.6rem 0}
+.month{display:flex;flex-direction:column;justify-content:flex-start;background:none;border:0;padding:.6rem;text-align:left;border-radius:6px}
+.month:hover{background:#d0dfdb}
+.month[aria-pressed=true]{background:#fff}
+.month-name{width:max-content;font-size:1.15rem;font-weight:650;margin-bottom:.5rem}
+.has-story .month-name{box-shadow:inset 0 -.45em var(--marigold);width:max-content}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+i{display:block;aspect-ratio:1;background:var(--cell);border-radius:2px}
+i[data-level='1']{background:var(--leaf-light)}
+i[data-level='2']{background:var(--leaf)}
+i[data-level='3']{background:var(--leaf-deep)}
+.key{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:1rem;font-size:.95rem;color:var(--soft)}
+.key li{display:flex;align-items:center;gap:.5rem}
+.key i{width:14px;flex:none}
+.key .marigold{background:var(--marigold);height:7px;width:22px;aspect-ratio:auto;border-radius:0}
+.open{display:grid;grid-template-columns:1fr 2fr;gap:1.5rem 2.5rem;margin-top:clamp(2.5rem,6vw,4rem)}
+.open>div p,.empty{color:var(--soft)}
+.empty{margin:0}
+.story+.story{margin-top:1.75rem}
+.draft{margin-left:.6rem;padding:.1rem .45rem;background:var(--marigold);font:600 .85rem 'Instrument Sans Variable',sans-serif;border-radius:3px}
+.ask{background:var(--ink);color:#eef5f2;margin-top:clamp(3rem,8vw,5.5rem);padding:clamp(1.5rem,4vw,3rem);border-radius:6px}
+.ask form{margin-top:1.5rem}
+.ask label{display:block;margin-bottom:.4rem;font-weight:600}
+.row{display:flex;gap:.6rem;max-width:44rem}
+.row input{flex:1;min-width:0;padding:.7rem .9rem;border:0;border-radius:4px;background:#fff;color:var(--ink)}
+.row button{padding:.7rem 1.4rem;border:0;border-radius:4px;background:var(--marigold);color:var(--ink);font-weight:700}
+.row button:disabled{opacity:.7}
+.ask :focus-visible{outline-color:#fff}
+.examples{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;margin-top:.9rem}
+.examples button{background:none;border:0;padding:.2rem 0;text-decoration:underline;text-underline-offset:.25em;text-align:left}
+.answer{margin-top:1.5rem;font-size:1.15rem}
+.answer li{margin-top:.75rem;font-size:1.05rem;max-width:62ch}
+footer{display:flex;gap:1.5rem;margin-top:2.5rem}
+footer a{color:inherit;text-underline-offset:.25em}
+@media(max-width:760px){.year{grid-template-columns:repeat(3,1fr);gap:.25rem}.open{grid-template-columns:1fr;gap:1rem}.days{gap:2px}}
